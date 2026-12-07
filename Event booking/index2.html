@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A brief description of this page.">
+  <title>Event Booking</title>
+</head>
+<body>
+  <header>
+    <h1>Event Booking</h1>
+  </header>
+
+  <main>
+    <form action = "/action">
+        <h2>Attendee deatils</h2>
+        <div>
+            <label for = "username"> Full name </label>
+            <input type="text" placeholder="Enter your full name" id = "username">
+        </div>
+        <div>
+            <label for = "email">Email: </label>
+            <input type = "email" placeholder="Personal email" id = "email">
+        </div>
+        <div>
+            <label for ="Number">Phone number : </label>
+            <input type= "tel" placeholder = "10-digit number" id = "Number"/>
+        </div>
+        <div>
+            Gender:
+            <input type = "radio" id = "male" name ="Gender" value = "male">
+            <label for = "male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+
+             <input type="radio" id="non-binary" name="gender" value="other">
+            <label for="other"> non-binary </label>
+
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Other</label>
+        </div>
+
+        <h2>Event deatils</h2>
+        <div>
+            <label for="Event">Event/label>
+            <select id="Event" name="Event" required>
+                <option value="">-- Select event--</option>
+                <option value="tech event">Tech fest</option>
+                <option value="music night">music night</option>
+                <option value="workshop">workshop</option>
+            </select>
+        </div>
+        <div>
+            <label for = "date">Date</label>
+            <input type = "date" placeholder="dd-mm--yyyy" id = "date">
+        </div>
+        <div>
+            <label for="tickets">Tickets:</label>
+            <input type="number" id="tickets" name="tickets" min="1" max="10" value="1" required>  
+        </div>
+        <div>
+            <label for="Request">Request:</label><br>
+            <textarea id="Request" name="Request" rows="4" cols="40" placeholder="Any special requirement"></textarea>
+        </div>
+
+        <p>Ticket type:</p>
+
+            <input type="radio" id="standard" name="tickettype" value="standard" required>
+            <label for="standard">Standard</label>
+
+            <input type="radio" id="vip" name="tickettype" value="vip">
+            <label for="vip">VIP</label>
+
+    
+  </main>
+  <footer>
+        <button type = "reset"> reset </button>
+        <button type = "submit"> submit </button>
+   </footer>
+    </form>
+</body>
+</html>

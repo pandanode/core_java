@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A brief description of this page.">
+  <title>Movie Details</title>
+</head>
+<body>
+  <header>
+    <h1>Movie Details</h1>
+  </header>
+
+  <main>
+    <form action = "/action">
+        <h2>Attendee deatils</h2>
+        <div>
+
+            <!-- dropdown-->
+           <label for="movie">Movie:</label>
+            <select id="movie" name="movie" required>
+                <option value="">-- Select Movie --</option>
+                <option value="movie1">Movie One</option>
+                <option value="movie2">Movie Two</option>
+                <option value="movie3">Movie Three</option>
+            </select>
+        </div>
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <p>Showtime:</p>
+            <input type="radio" id="show1" name="showtime" value="10:00" required>
+            <label for="show1">10:00 AM</label>
+
+            <input type="radio" id="show2" name="showtime" value="13:30">
+            <label for="show2">1:30 PM</label>
+
+            <input type="radio" id="show3" name="showtime" value="18:00">
+            <label for="show3">6:00 PM</label>
+
+            <input type="radio" id="show4" name="showtime" value="21:30">
+            <label for="show4">9:30 PM</label>
+            
+  </main>
+  <footer>
+        <button type = "reset"> reset </button>
+        <button type = "submit"> submit </button>
+   </footer>
+    </form>
+</body>
+</html>

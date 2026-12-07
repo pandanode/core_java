@@ -12,11 +12,85 @@
   </header>
 
   <main>
-    <p>Your content goes here.</p>
-  </main>
+    <form action = "/action">
+        <h2>Presonal details</h2>
+        <div>
+            <label for = "username"> Enter your username: </label>
+            <input type="text" placeholder="Enter username" id = "username">
+        </div>
+        <div>
+            <label for = "email">Email: </label>
+            <input type = "email" placeholder="Personal email" id = "email">
+        </div>
+        <div>
+            <label for = "date">Date of birth : </label>
+            <input type = "date" placeholder="dd-mm--yyyy" id = "date">
+        </div>
+        <div>
+            <label for ="Number">Phone number : </label>
+            <input type= "tel" placeholder = "10-digit number" id = "Number"/>
+        </div>
+        <div>
+            Gender:
+            <input type = "radio" id = "male" name ="Gender" value = "male">
+            <label for = "male">Male</label>
 
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+
+             <input type="radio" id="non-binary" name="gender" value="other">
+            <label for="other"> non-binary </label>
+
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Other</label>
+
+            <!--using same name element means i grouped the multiple options togther-->
+
+
+        </div>
+        <div>
+            <label for="address">Address:</label><br>
+            <textarea id="address" name="address" rows="4" cols="40" placeholder="Enter your address"></textarea>
+        </div>
+
+        <h2>Academic deatils</h2>
+        <div>
+            <label for="course">Course:</label>
+            <select id="course" name="course" required>
+                <option value="">-- Select Course --</option>
+                <option value="cse">Computer Science</option>
+                <option value="ece">Electronics</option>
+                <option value="me">Mechanical</option>
+            </select>
+        </div>
+        <div>
+            <select id="year" name="year" required>
+                <option value="">-- Select Year --</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+        </div>
+
+         <h2>Documents</h2>
+        <div>
+            <label for = "username"> Enter your username: </label>
+            <input type="text" placeholder="Enter username" id = "username">
+        </div>
+        <div>
+            <label for = "email">Email: </label>
+            <input type = "email" placeholder="Personal email" id = "email">
+        </div>
+
+    
+  </main>
   <footer>
-    <p>&copy; 2026</p>
-  </footer>
+        <button type = "reset"> reset </button>
+        <button type = "submit"> submit </button>
+        <p>&copy; 2026</p>
+   </footer>
+    </form>
+    
 </body>
 </html>
