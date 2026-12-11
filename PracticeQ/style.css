@@ -1,0 +1,68 @@
+* {
+    font-family:"Courier New";
+}
+
+
+h3, h1{
+    color : #b92b27;
+}
+
+#login {
+    background-color:white;
+}
+
+#signup {
+    background-color: #b92b27;
+    color: white;
+}
+
+.upvote{
+    background-color: green;
+
+}
+/* 
+descendant sectors are used when i only want multiple element in certain tag suppose 
+i only want to color anchnor tag only that are inside the paragrapg tag */
+
+/* p a {
+    color: purple;
+}
+
+better way to do it is adding a class atttribute to only p tags that u want changes with
+to avoid changing properties in other p tags */
+
+.post a {
+    color: purple;
+}
+
+div>input[type="text"]{
+   color : skyblue;
+}
+
+div>input[type="password"]{
+   color : skyblue;
+}
+
+button:hover{
+    background-color: black;
+    color: white;
+
+}
+
+h3:hover{
+    text-decoration: underline;
+}
+
+p:active{
+    font-weight: bold;
+    color:green;
+}
+
+input[type = "radio"]:checked + label{
+    color:red;
+    font-weight:bold;
+}
+
+h1::first-letter{
+    color: black;
+}
