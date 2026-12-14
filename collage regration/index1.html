@@ -14,15 +14,20 @@
   <main>
     <form action = "/action">
         <h2>Presonal details</h2>
+        <fieldset>
+            <legend>user details</legend>
+
         <div>
-             <label for = "username"> Enter your username: </label>
-            <input type="text" placeholder="First name" id = "username">
-            <input type="text" placeholder="Last name" id = "username">
+            <label for = "username"> Enter your username: </label>
+            <input type="text" placeholder="First name" id = "firstname">
+            <input type="text" placeholder="Last name" id = "lastname">
         </div>
+        
         <div>
             <label for = "email">Email: </label>
             <input type = "email" placeholder="Personal email" id = "email">
         </div>
+        
         <div>
             <label for = "date">Date of birth : </label>
             <input type = "date" placeholder="dd-mm--yyyy" id = "date">
@@ -36,11 +41,11 @@
             <input type = "radio" id = "male" name ="Gender" value = "male">
             <label for = "male">Male</label>
 
-            <input type="radio" id="female" name="gender" value="female">
+            <input type="radio" id="female" name="Gender" value="female">
             <label for="female">Female</label>
 
              <input type="radio" id="non-binary" name="gender" value="other">
-            <label for="other"> non-binary </label>
+            <label for="non-binary"> non-binary </label>
 
             <input type="radio" id="other" name="gender" value="other">
             <label for="other">Other</label>
@@ -53,8 +58,12 @@
             <label for="address">Address:</label><br>
             <textarea id="address" name="address" rows="4" cols="40" placeholder="Enter your address"></textarea>
         </div>
+        </fieldset>
 
         <h2>Academic deatils</h2>
+
+        <fieldset>
+            <legend>user details</legend>
         <div>
             <label for="course">Course:</label>
             <select id="course" name="course" required>
@@ -64,7 +73,8 @@
                 <option value="me">Mechanical</option>
             </select>
         </div>
-        <div>
+        <div><br>
+            year: 
             <select id="year" name="year" >
                 <option value="">-- Select Year --</option>
                 <option value="1">1st Year</option>
@@ -73,6 +83,8 @@
                 <option value="4">4th Year</option>
             </select>
         </div>
+
+        </fieldset>
 
          <h2>Documents</h2>
         <div>

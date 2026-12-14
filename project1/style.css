@@ -1,0 +1,43 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    
+}
+.box {
+    height: 100%;
+    width: 100%;
+    border: 2px solid black;   
+    overflow: hidden;     
+ }/*
+Think of a window frame. If a picture is bigger than the frame, overflow: hidden shows only the part inside the frame and hides the rest. The default is overflow: visible, which lets the extra part spill out over the edge.
+
+You can see this in .box. Its corners are rounded with border-radius, but the child rows are rectangles, so their corners would poke out past the curve. overflow: hidden trims them to fit the curve. */
+
+.text {
+    text-align: center;
+    padding: 10px;
+    border-bottom: 2px solid black;
+}
+.row {
+    overflow: hidden;
+    border-bottom: 2px solid black;
+}/* 
+overflow hidws the parts that are bigger then the frame */
+.half,
+.twenty,
+.eighty {
+    float: left;
+    height: 100px;
+    padding: 10px;
+    text-align: center;
+}
+.row:last-child {
+    border-bottom: none;
+}
+.half { width: 50%; }
+.twenty { width: 20%; }
+.eighty { width: 80%; }
+
+.left {
+    border-right: 2px solid black;
+}

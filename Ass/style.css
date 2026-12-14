@@ -1,17 +1,23 @@
 *{
     text-align:center;
+    margin:0px;
 }
 
-#mainTopic + h3 ,h5{
+#mainTopic + h3 ,h5,#mainTopic, .ab{
     font-family:Georgia;
+    margin:10px;
+
 }
 
-.content{
+.content {
     color:white;
     background-color: cornflowerblue;
+    
 }
+
 
 div button {
     background-color: purple;
     color:azure;
 }
+
