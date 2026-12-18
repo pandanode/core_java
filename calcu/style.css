@@ -1,0 +1,90 @@
+body{
+    /* height: 250px; */
+    width : 250px;
+    margin: 90px auto;
+    border: 2px solid rgb(25, 30, 30);
+    border-radius: 30px;
+    background: linear-gradient(rgb(112, 180, 207), rgb(132, 202, 218), rgb(142, 221, 238));
+    background-size: cover;
+    background-repeat: no-repeat;
+
+
+}
+#outerbox {
+    height: 550px;
+    width: 350px;
+    margin: 0 auto;            
+    background: white;          
+    border: 2px solid rgb(47, 59, 59);
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    align-content: space-around;
+}
+
+
+.space {
+    width: 100%;
+    padding: 12px;
+    margin: 5px auto;
+    border: none;
+    border-radius: 10px;
+    background: #f3f3f3;
+    text-align: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+.Alpha,
+.sign {
+    height: 58px;
+    width: 68px;
+    border: none;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sign{
+    background-color:rgb(225, 248, 125);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(213, 223, 77, 0.2);
+    border: 2px solid rgb(242, 246, 180);
+}
+
+.Alpha{
+    background-color:rgb(181, 223, 242);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(118, 204, 230, 0.2);
+    border: 2px solid rgb(160, 229, 229);
+}
+
+.redsign{
+    height: 58px;
+    width: 68px;
+    text-decoration-color: rgb(247, 245, 245);
+    background-color:rgb(211, 101, 37);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(118, 204, 230, 0.2);
+    border: 2px solid rgb(172, 85, 27);
+}
+
+.equalto{
+    text-align: center;
+    height: 58px;
+    width: 150px;
+    /* align-SELF:flex-start; */
+    color: rgb(247, 245, 245);
+    background-color:rgb(69, 169, 47);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(118, 204, 230, 0.2);
+    border: 2px solid rgb(55, 119, 76);
+    justify-content:start;
+    flex-grow:0.2;
+
+}

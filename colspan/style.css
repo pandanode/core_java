@@ -1,0 +1,50 @@
+* { box-sizing: border-box; margin: 0; }
+
+body { background: #040404; }
+
+.layout {
+  display: flex;                /* left | right */
+  gap: 6px;
+  height: 100vh;
+  padding: 6px;
+  background-color: #444;
+
+}
+
+/* every container that stacks things vertically */
+.left,
+.right,
+.middle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* every container that lines things up horizontally */
+.top,
+.bottom,
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+/* sizing */
+.left   { flex: 1; }
+.right  { flex: 4; }
+
+.top    { flex: 1; }            /* top row */
+.bottom { flex: 2; }            /* bottom area is taller */
+
+.middle { flex: 3; }            /* column of 2 rows */
+.row    { flex: 1; }            /* each row inside middle shares height */
+
+.cell   { flex: 1; }            /* default: share space equally */
+.wide   { flex: 2; }            /* colspan feel */
+.tall   { flex: 1; }            /* rowspan: it's a direct child of .bottom,
+                                   so stretch makes it full height */
+
+/* colors */
+.red   { background: #f0463c; }
+.cyan  { background: #2ec4d0; }
+.tan   { background: #d9b45f; }
+.white { background: #fff; }

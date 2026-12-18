@@ -1,0 +1,28 @@
+#container {
+  height: 600px;
+  width: 80%;
+  background-color: rgb(179, 243, 243);
+  margin: 10px auto;
+  border: 2px solid black;
+
+}
+#container{
+  display:flex; /* display property */
+  flex-direction:row;
+  justify-content:flex-start;
+  flex-wrap: wrap;
+  align-items: flex-start; /* Only if space in available, move to top if justify content is from start */
+  align-content: flex-end;
+}
+
+h1 {
+  text-align: center;
+}
+
+#container div {
+  height: 100px;
+  width: 100px;
+  color: white;
+  text-align: center;
+  font-size: 1.5em;
+}

@@ -1,0 +1,27 @@
+#outerbox{
+    box-sizing: border-box;
+    height: 250px;
+    width : 250px;
+    margin: 90px auto;
+    border: 2px solid rgb(107, 179, 179);
+    border-radius: 30px;
+}
+
+.Alpha{
+    height:58px;
+    width: 68px;
+    text-align: center;
+    font-weight:bold;
+    background-color:grey;
+    border-radius: 16px;
+    border: 2px solid rgb(18, 20, 20);
+    
+}
+
+#outerbox{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    align-content:space-around;
+}

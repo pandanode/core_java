@@ -1,0 +1,92 @@
+.redbox{
+    background-color:rgb(241, 233, 233);
+    margin:0 auto;;
+    height:300px;
+
+    display:flex;
+    flex-direction: row;
+    flex: wrap;
+    justify-content: space-around;
+}
+
+.boxONE{
+    background-color: rgb(238, 133, 133);
+    color:white;
+    font-size:25px;
+    text-align:center;
+
+    width: 400px;
+    margin: 10px;
+}
+.four{
+    display:flex;
+    flex-direction:column;
+}
+
+
+.boxTWO{
+    background-color: rgb(238, 133, 133);
+    color:white;
+    
+    font-size:25px;
+    text-align:center;
+
+    height: 200px;
+
+    width: 400px;
+    margin: 10px;
+}
+.rowy{
+    display: flex;
+    flex-direction:row;
+}
+
+.boxTHREE{
+    background-color: rgb(238, 133, 133);
+    color:white;
+
+    
+    font-size:25px;
+    text-align:center;
+
+    height: 40px;
+
+    width: 190px;
+    margin: 10px;
+}
+
+.boxFOUR{
+    background-color: rgb(238, 133, 133);
+    color:white;
+    
+    font-size:25px;
+    text-align:center;
+
+    height: 40px;
+
+    width: 190px;
+    margin: 10px;
+}
+.bluebox{
+    background-color:rgb(241, 233, 233);
+    margin:0 auto;;
+    height:300px;
+
+    display:flex;
+    flex-direction: row;
+    flex: wrap;
+    justify-content: space-around;
+}
+.boxFIVE{
+    background-color: rgb(133, 215, 238);
+    color:white;
+    
+    font-size:25px;
+    text-align:center;
+
+    width: 400px;
+    margin: 10px;
+}
+.dam{
+    background-color:rgb(41, 128, 166);
+}
