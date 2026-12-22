@@ -1,0 +1,76 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  color: #f1ece0;
+  font-family: system-ui, sans-serif;
+}
+
+/* A fixed layer that always fills the whole screen, including on phones */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #2c2b27 url("goose-wide.jpg") center / cover no-repeat;
+}
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 32px;
+    padding: 40px 16px;
+    background: linear-gradient(135deg, #191c1f, #161819);
+    font-family: "Comic Sans MS", "Comic Neue", cursive;
+  }
+
+  .card {
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  /* dim cat: black stays black, only the eyes get darker */
+  .card img {
+    width: 150px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: -4px;
+    filter: brightness(0.5);
+    transition: filter 0.3s;
+  }
+
+  .circle {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    background: #2b3540;
+    color: transparent;              /* text hidden until hover */
+    transition: color 0.3s, background-color 0.3s;
+  }
+
+  .circle b { transition: color 0.3s; color: transparent; }
+
+  /* hover with a mouse, or tap / Tab */
+  .card:hover img, .card:focus img {
+    filter: brightness(1.1) drop-shadow(0 0 2px white);
+  }
+  .card:hover .circle, .card:focus .circle {
+    background: #15191c;
+    color: #fff;
+  }
+  .card:hover b, .card:focus b { color: #ff3b30; }

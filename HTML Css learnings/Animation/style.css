@@ -1,0 +1,62 @@
+* {
+    box-sizing:border-box;
+    margin: 10px auto;
+
+}
+h1{
+    text-align:center;
+    color: rgb(194, 37, 37);
+}
+
+.box{
+    height:200px;
+    width: 400px;
+    background-color:pink;
+
+
+    animation-name: fontanimation;
+    animation-duration: 2s;
+    animation-timing-function: ease-in;
+    animation-delay: 1;
+    animation-iteration-count: 3;
+    animation-direction: normal;
+}
+
+.boxtwo{
+    height: 200px;
+    width: 400px;
+    background-color: azure;
+}
+
+/* shorthand 
+alement{
+    animation: myname 2s linear 3s infinite normal;
+} */
+
+
+@keyframes fontanimation{
+    from{
+        font-size: 20px;
+        /* can right multiple properties */
+        background-color: rgb(81, 81, 101);
+    }
+    to{
+        font-size: 40px;
+        background-color: blue;
+    
+    }
+} 
+
+@media(max-width:800px) {
+    .boxtwo{
+        background-color: aqua;
+    }
+} 
+
+@media(min-width: 200px) and (max-width:600px) {
+
+    .boxtwo{
+        background-color: red;
+    }
+}
+
