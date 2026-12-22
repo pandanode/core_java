@@ -1,0 +1,136 @@
+/* 1. Reset: remove the browser's default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.mepage{
+  color:#ffe9c4;
+  /* margin-bottom: 10px; */
+  text-shadow: 1px 9px 4px rgba(0,0,0,7);
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  flex: 3;
+}
+
+/* 2. The page: goose background + put the cards in a row */
+body {
+  min-height: 100vh;
+  background-color: #05060f;              /* deep space, shown behind everything */
+
+  /* Layers are stacked: the FIRST one is on top, the LAST one is at the bottom.
+     Each star is a tiny dot made with radial-gradient(size at x y, colour, transparent). */
+  background-image:
+    /* small stars, pattern repeats every 200px */
+    radial-gradient(1px 1px at 20px 30px,   #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 110px 80px, #ffffff, transparent),
+    radial-gradient(1px 1px at 160px 150px, #cfd8ff, transparent),
+    radial-gradient(2px 2px at 60px 170px,  #ffffff, transparent),
+    /* a second set of stars, pattern repeats every 313px, so it looks less repeated */
+    radial-gradient(1px 1px at 40px 250px,  #ffe9c4, transparent),
+    radial-gradient(1.5px 1.5px at 230px 60px, #ffffff, transparent),
+    radial-gradient(2px 2px at 280px 220px, #cfd8ff, transparent),
+    /* two soft coloured glows, like far-away clouds of gas */
+    radial-gradient(ellipse at 20% 80%, rgba(90, 60, 160, 0.35), transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(40, 90, 160, 0.30), transparent 55%),
+    /* the sky itself: almost black at the top, dark blue at the bottom */
+    linear-gradient(#05060f, #0b1026);
+
+  /* one size per layer above, in the same order */
+  background-size:
+    200px 200px, 200px 200px, 200px 200px, 200px 200px,
+    313px 313px, 313px 313px, 313px 313px,
+    100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;           /* the sky stays still, even if the page scrolls */
+
+  display: flex;                          /* line the cards up side by side */
+  flex-wrap: wrap;                        /* go to the next line on small screens */
+  justify-content: center;                /* centre them left-to-right */
+  align-items: center;                    /* centre them top-to-bottom */
+  gap: 32px;                              /* space between the cards */
+  padding: 40px 16px;
+
+  color: #f1ece0;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+}
+
+/* 3. One card = one cat + one circle, stacked top to bottom */
+.card {
+  width: 190px;
+  display: flex;
+  flex-direction: column;                 /* cat on top, circle under it */
+  align-items: center;
+  cursor: pointer;
+}
+
+/* 4. The cat picture: starts dark */
+.card img {
+  width: 150px;
+  margin-bottom: -4px;                    /* pull the circle up under the cat */
+  filter: brightness(0.5);                /* 0.5 = half as bright */
+  transition: filter 0.3s;                /* change smoothly, not instantly */
+}
+
+/* 5. The dark circle with the text */
+.circle {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;                     /* 50% turns a square into a circle */
+  display: grid;
+  place-items: center;                    /* text in the middle */
+  padding: 20px;
+  text-align: center;
+  font-size: 20px;
+
+  background-color: #15191c;              /* dark, like the goose wallpaper */
+  color: #85a6bb;                         /* same as the background = text is hidden */
+  transition: color 0.3s;
+}
+
+/* 6. The "?" : a little bigger, nudged a little to the left */
+.question {
+  display: inline-block;                  
+  font-size: 50px;                       
+  position: relative;
+   left: -6px;                      
+}
+
+.question2 {
+  display: inline-block;                  
+  font-size: 50px;                       
+  position: relative;
+  top: 5px;
+   left: 4px;                      
+}
+
+.question3 {
+  display: inline-block;                  
+  font-size: 50px;                       
+  position: relative;
+  top: 5px;
+   left: -6px;                      
+}
+                    
+
+
+
+
+
+/* 7. HOVER: what changes when the mouse is on a card */
+.card:hover img {
+  filter: brightness(1.1);                /* cat lights up */
+}
+.card:hover .circle {
+  color: #f1ece0;                         /* text becomes visible */
+}
+.card:hover .question {
+  color: #ff3b30;                         /* the ? turns red */
+}
+.card:hover .question2 {
+  color: #f3fc48;                         /* the ? turns red */
+}
+.card:hover .question3 {
+  color: #41c3f7;                         /* the ? turns red */
+}
