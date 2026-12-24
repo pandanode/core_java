@@ -1,0 +1,115 @@
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    font-family: "Annie Use Your Telescope", cursive;
+    font-weight: 900;
+    font-style: normal;
+}
+
+.main_box{
+    background: url("goose-wide.jpg");
+    height: 100vh;
+    background-size: cover;
+    letter-spacing: 0px;
+}
+
+.button-one i{
+    color: white;
+    font-size: 30px;
+    font-weight: 600;
+    position: absolute;
+    /* top: 10px; */
+    left: 16px;
+    line-height: 70px;
+    cursor: pointer;
+    transition: all 03s linear;
+
+}
+
+.sidebar_menu{
+    position: fixed;
+    left: -300px;
+    height: 100vh;
+    width: 300px;
+    background-color: rgba(255,255,255,0.1);
+    box-shadow: 0.1px 0px 8px rgba(255,255,255,0.5);
+    transition: all 0.3s linear;
+
+}
+
+.sidebar_menu .logo{
+    position: absolute;
+    width: 100%;
+    line-height: 50px;
+    box-shadow: 0.1px 2px 4px rgba(255,255,255,0.5);
+    height: 60px;
+    margin: 0 0 70px 0;
+}
+
+.sidebar_menu .logo a{
+    position: absolute;
+    left: 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+.sidebar_menu .menu{
+    position: absolute;
+    width: 100%;
+    top: 70px;
+}
+
+.button-two{
+    color: rgb(164, 162, 162);
+    font-size: 25px;
+    font-weight: 600px;
+    position: absolute;
+    left: 275px;
+    opacity: 0.7;
+    
+}
+
+.sidebar_menu .menu i,a{
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 30px;
+    margin: 5px;
+
+}
+
+.sidebar_menu .social_media{
+    opacity: 0.5;
+    position: absolute;
+    left: 15%;
+    bottom: 30px;
+}
+
+#check{
+    display:none;
+}
+
+.sidebar_menu .menu li:hover{
+    box-shadow: 0.1px 0px 4px rgba(255,255,255,0.5);
+
+}
+
+.botton-one i:hover{
+    font-size: 40px;
+}
+
+.button-two i:hover{
+    font-size: 30px;
+}
+
+.sidebar_menu .social_media:hover{
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+#check:checked ~ .sidebar_menu{
+    left: 0;
+}

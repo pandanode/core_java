@@ -6,10 +6,64 @@
     margin: 0 auto;
     
 }
-.paraone:hover{
+/* .paraone:hover{
     background-color:black;
     border-radius: 50%;
     margin-top:400px;
 
     
+} */
+.paratwo{
+    height: 200px;
+    width: 100vh;;
+    background-color: rgba(255 0 0/0.4);
+    margin: 20 auto;
+    
+    
+}
+
+@media (min-width:200px) and (max-width:400px){
+    .paraone{
+        background:lightblue;
+    }
+    .paratwo{
+        background:rgb(166, 225, 166);
+        width:10%
+    }
+
+}
+
+@media (min-width:600px) and (max-width:800px){
+    .paraone{
+        background:rgb(33, 49, 55);
+        width: 20%;
+    }
+    .paratwo{
+        background:rgb(10, 215, 10);
+        width: 5%;
+    }
+
+}
+
+@media (min-width:900px) and (max-width:1220px){
+    .paraone{
+        background:rgb(203, 55, 33);
+
+    }
+    .paratwo{
+        background:rgb(198, 215, 10);
+        width:50%
+    }
+
+}
+@media (min-width:1440px) {
+    .paraone{
+        background:rgb(203, 55, 33);
+
+    }
+    .paratwo{
+        background:rgb(198, 215, 10);
+        width:100%
+    }
+
 }

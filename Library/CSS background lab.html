@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CSS background lab</title>
+<meta name="claude:search" content="Interactive CSS background playground. Pick a property or gradient type, move sliders and colors, watch the preview change, and copy the CSS. Covers linear, radial, conic, repeating gradients, size, position, repeat, clip, origin, attachment, blend modes and layers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+/* layout: topic chips, then stage + controls, then code, then visual comparisons */
+:root{--bg:#f3f4fa;--panel:#fff;--fg:#171a2e;--mute:#5a5f7d;--line:#d9dbea;--accent:#4b3fe0;--on:#fff;--code:#141730;--codefg:#e6e8ff;
+--head:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1120;--panel:#181b30;--fg:#eceeff;--mute:#a3a8cc;--line:#2c3052;--accent:#9b92ff;--on:#12122a;--code:#090a16;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1120;--panel:#181b30;--fg:#eceeff;--mute:#a3a8cc;--line:#2c3052;--accent:#9b92ff;--on:#12122a;--code:#090a16;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+main{max-width:1040px;margin:auto;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:2rem}p{margin:0;max-width:68ch}.mute{color:var(--mute)}
+nav{display:grid;gap:8px}.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group b{font:600 12px var(--body);color:var(--mute);width:84px}
+button{font:600 13px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:6px 11px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.work{display:grid;gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
+#stage{height:360px;border-radius:10px;border:1px solid var(--line);overflow:auto}
+#controls{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;align-content:start}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+label span{display:flex;justify-content:space-between;gap:8px}output{font-family:var(--mono);font-weight:400;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:13px var(--mono);padding:6px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+input[type=color]{width:100%;height:32px;border:1px solid var(--line);background:none;border-radius:6px}
+.codebox{background:var(--code);color:var(--codefg);border-radius:10px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+pre{margin:0;overflow-x:auto;font:13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.codebox button{justify-self:start}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{padding:0;overflow:hidden;text-align:left;display:grid}
+.tile i{display:block;height:100px;border-bottom:1px solid var(--line)}
+.tile code{padding:8px 10px;font:12px var(--mono);overflow-wrap:anywhere}
+</style>
+<main>
+<header><h1>CSS background lab</h1><p class="mute">Choose a topic, change the controls, then copy the CSS. Tap any tile below the preview to apply it.</p></header>
+<nav id="nav"></nav>
+<section><h2 id="title"></h2><p id="explain"></p></section>
+<div class="work"><div id="stage" role="img" aria-label="Live background preview"></div><form id="controls"></form></div>
+<div class="codebox"><pre id="code"></pre><button id="copy" type="button">Copy CSS</button></div>
+<section><h3>Compare side by side</h3></section>
+<div id="tiles"></div>
+</main>
+<script>
+const art='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='120'><rect width='160' height='120' fill='#8fd3ff'/><circle cx='118' cy='32' r='18' fill='#ffd23f'/><path d='M0 120L55 45L110 120Z' fill='#2f855a'/><path d='M60 120L115 65L160 120Z' fill='#48bb78'/><rect x='1' y='1' width='158' height='118' fill='none' stroke='#14213d' stroke-width='3'/></svg>")+'")';
+const R=(k,l,min,max,v,u='')=>({k,l,t:'range',min,max,v,u});
+const C=(k,l,v)=>({k,l,t:'color',v});
+const S=(k,l,o,v=o[0])=>({k,l,t:'select',o,v});
+const two=[C('a','Color 1','#ff5f6d'),C('b','Color 2','#845ef7'),C('c','Color 3','#22d3ee')];
+const blends=['normal','multiply','screen','overlay','darken','lighten','color-dodge','difference','hue','luminosity'];
+const sizes=['auto','cover','contain','100% 100%','50%','80px 60px'];
+const positions=['left top','center top','right top','left center','center','right center','left bottom','center bottom','right bottom'];
+const repeats=['repeat','no-repeat','repeat-x','repeat-y','space','round'];
+const boxes=['border-box','padding-box','content-box'];
+const short=s=>s.length>90?'url("your-image.jpg")':s;
+const T=[
+['Basics','color','background-color','A single flat color behind the element. It sits under every image layer, so it is also your fallback.',
+ [C('a','Color','#4b3fe0'),R('o','Opacity',0,100,100,'%')],
+ v=>({'background-color':v.o<100?v.a+Math.round(v.o*2.55).toString(16).padStart(2,'0'):v.a}),
+ ['#ef4444','#f59e0b','#10b981','#3b82f6'].map(c=>({a:c}))],
+['Basics','image','background-image','Puts a picture or a gradient on the element. Use url() for files. Swap the sample picture for your own path.',
+ [S('s','background-size',sizes,'auto'),S('r','background-repeat',repeats)],
+ v=>({'background-image':art,'background-size':v.s,'background-repeat':v.r}),
+ repeats.slice(0,4).map(r=>({r}))],
+['Gradients','linear','linear-gradient()','Colors blend along a straight line. 0deg goes to the top, 90deg to the right, 180deg to the bottom. The middle stop moves where color 2 sits.',
+ [R('d','Angle',0,360,135,'deg'),...two,R('m','Middle stop',0,100,50,'%')],
+ v=>({'background-image':`linear-gradient(${v.d}deg, ${v.a}, ${v.b} ${v.m}%, ${v.c})`}),
+ [0,90,135,180,225,270].map(d=>({d}))],
+['Gradients','radial','radial-gradient()','Colors spread outward from a center point. Shape, size keyword and center position change how far and how round it spreads.',
+ [S('sh','Shape',['circle','ellipse']),S('sz','Size',['farthest-corner','closest-side','closest-corner','farthest-side']),R('x','Center X',0,100,50,'%'),R('y','Center Y',0,100,50,'%'),...two],
+ v=>({'background-image':`radial-gradient(${v.sh} ${v.sz} at ${v.x}% ${v.y}%, ${v.a}, ${v.b}, ${v.c})`}),
+ ['farthest-corner','closest-side','closest-corner','farthest-side'].map(sz=>({sz}))],
+['Gradients','conic','conic-gradient()','Colors sweep around a center like a clock hand. It is used for pie charts and color wheels.',
+ [R('d','Start angle',0,360,0,'deg'),R('x','Center X',0,100,50,'%'),R('y','Center Y',0,100,50,'%'),...two],
+ v=>({'background-image':`conic-gradient(from ${v.d}deg at ${v.x}% ${v.y}%, ${v.a}, ${v.b}, ${v.c}, ${v.a})`}),
+ [0,90,180,270].map(d=>({d}))],
+['Gradients','stripes','repeating-linear-gradient()','A linear gradient whose stops repeat forever. Giving two colors hard edges makes stripes.',
+ [R('d','Angle',0,180,45,'deg'),R('w','Stripe width',4,60,20,'px'),C('a','Color 1','#14213d'),C('b','Color 2','#fca311')],
+ v=>({'background-image':`repeating-linear-gradient(${v.d}deg, ${v.a} 0 ${v.w}px, ${v.b} ${v.w}px ${v.w*2}px)`}),
+ [0,45,90,135].map(d=>({d}))],
+['Gradients','rings','repeating-radial-gradient()','Repeats a radial gradient, giving concentric rings.',
+ [R('w','Ring width',4,60,18,'px'),R('x','Center X',0,100,50,'%'),R('y','Center Y',0,100,50,'%'),C('a','Color 1','#0f766e'),C('b','Color 2','#ccfbf1')],
+ v=>({'background-image':`repeating-radial-gradient(circle at ${v.x}% ${v.y}%, ${v.a} 0 ${v.w}px, ${v.b} ${v.w}px ${v.w*2}px)`}),
+ [6,14,28,48].map(w=>({w}))],
+['Gradients','rays','repeating-conic-gradient()','Repeats a sweep around the center. Makes sunbursts, and checkerboards when combined with background-size.',
+ [R('w','Slice angle',5,90,15,'deg'),R('s','Tile size',20,600,600,'px'),C('a','Color 1','#f97316'),C('b','Color 2','#fde68a')],
+ v=>({'background-image':`repeating-conic-gradient(${v.a} 0 ${v.w}deg, ${v.b} ${v.w}deg ${v.w*2}deg)`,'background-size':`${v.s}px ${v.s}px`}),
+ [{w:15,s:600},{w:90,s:40},{w:45,s:80},{w:30,s:150}]],
+['Placement','size','background-size','cover fills the box and may crop. contain shows the whole image and may leave gaps. Lengths set an exact size.',
+ [S('s','background-size',sizes,'cover')],
+ v=>({'background-image':art,'background-repeat':'no-repeat','background-position':'center','background-size':v.s,'background-color':'#64748b'}),
+ sizes.map(s=>({s}))],
+['Placement','position','background-position','Sets where the image sits. Keywords or percentages work. 50% 50% is the center.',
+ [R('x','X',0,100,50,'%'),R('y','Y',0,100,50,'%')],
+ v=>({'background-image':art,'background-repeat':'no-repeat','background-position':`${v.x}% ${v.y}%`,'background-color':'#64748b'}),
+ positions.map(p=>{const m={left:0,top:0,right:100,bottom:100,center:50};let [a,b='center']=p.split(' ');return{x:m[a],y:m[b],label:p}})],
+['Placement','repeat','background-repeat','Controls tiling. space adds gaps so tiles are not cut. round stretches tiles so a whole number fits.',
+ [S('r','background-repeat',repeats),R('s','Tile width',40,200,90,'px')],
+ v=>({'background-image':art,'background-size':`${v.s}px auto`,'background-repeat':v.r,'background-color':'#64748b'}),
+ repeats.map(r=>({r}))],
+['Box model','clip','background-clip','Decides how far the background is painted: under the border, to the padding edge, only the content, or only inside text.',
+ [S('c','background-clip',[...boxes,'text']),R('p','Padding',0,60,30,'px'),R('bw','Border width',0,30,16,'px')],
+ v=>Object.assign({'background-image':'linear-gradient(120deg, #ec4899, #6366f1)','border':`${v.bw}px dashed #88888888`,'padding':`${v.p}px`,'background-origin':'border-box','background-clip':v.c},v.c=='text'?{'-webkit-background-clip':'text','color':'transparent','font':'700 72px/1.1 sans-serif'}:{}),
+ [...boxes,'text'].map(c=>({c,p:14,bw:10}))],
+['Box model','origin','background-origin','Sets the corner the image is measured from. The dashed line is the border and the padding is the space inside it.',
+ [S('o','background-origin',boxes,'padding-box'),R('p','Padding',0,60,30,'px'),R('bw','Border width',0,30,16,'px')],
+ v=>({'background-image':art,'background-repeat':'no-repeat','background-color':'#fbcfe8','border':`${v.bw}px dashed #88888888`,'padding':`${v.p}px`,'background-origin':v.o}),
+ boxes.map(o=>({o,p:14,bw:10}))],
+['Box model','attachment','background-attachment','Scroll inside the preview. local moves the background with the content, scroll keeps it on the box, fixed pins it to the window.',
+ [S('a','background-attachment',['scroll','local','fixed'])],
+ v=>({'background-image':art,'background-size':'160px 120px','background-attachment':v.a}),
+ ['scroll','local','fixed'].map(a=>({a}))],
+['Effects','blend','background-blend-mode','Mixes the image with the color and layers below it, like blend modes in a photo editor.',
+ [S('m','background-blend-mode',blends,'multiply'),C('a','Color','#845ef7')],
+ v=>({'background-image':art,'background-size':'cover','background-color':v.a,'background-blend-mode':v.m}),
+ blends.map(m=>({m}))],
+['Effects','layers','Multiple backgrounds','Separate layers with commas. The first one is on top. Use see-through colors so lower layers show. A common use is darkening a photo so text stays readable.',
+ [R('o','Dark overlay',0,90,35,'%'),R('g','Glow size',10,90,45,'%'),C('a','Glow color','#ff5f6d')],
+ v=>({'background-image':`radial-gradient(circle at 25% 30%, ${v.a}, transparent ${v.g}%),\n    linear-gradient(rgb(0 0 0 / ${v.o}%), rgb(0 0 0 / ${v.o}%)),\n    ${art}`,'background-size':'auto, auto, cover','background-position':'center'}),
+ [0,30,60,85].map(o=>({o}))],
+['Effects','shorthand','background (shorthand)','One line for everything: image, position / size, repeat, attachment, then color. The size must follow the position after a slash.',
+ [S('p','Position',positions,'center'),S('s','Size',['contain','cover','120px','50%']),S('r','Repeat',repeats,'no-repeat'),C('a','Color','#1e293b')],
+ v=>({'background':`${art} ${v.p} / ${v.s} ${v.r} ${v.a}`}),
+ ['contain','cover','120px','50%'].map(s=>({s}))]
+];
+const $=id=>document.getElementById(id),state={};let cur=2;
+const vals=i=>state[i]||(state[i]=Object.fromEntries(T[i][4].map(c=>[c.k,c.v])));
+const paint=(el,d)=>{el.style.cssText='';for(const k in d)el.style.setProperty(k,d[k])};
+function update(){
+ const d=T[cur][5](vals(cur)),st=$('stage');paint(st,d);
+ const text=d['-webkit-background-clip']=='text';
+ st.innerHTML=text?'BACKGROUND CLIPPED TO TEXT':T[cur][1]=='attachment'?'<div style="padding:16px;height:900px"><b style="background:#fff;color:#111;padding:4px 10px">Scroll me ↓</b></div>':'';
+ $('code').textContent='.box {\n'+Object.entries(d).map(([k,v])=>`  ${k}: ${v.split(art).join('url("your-image.jpg")')};`).join('\n')+'\n}';
+}
+function show(i){
+ cur=i;const t=T[i],v=vals(i),f=$('controls');
+ $('title').textContent=t[2];$('explain').textContent=t[3];
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ f.innerHTML=t[4].map(c=>{const id='c-'+c.k;const inp=c.t=='range'?`<input id="${id}" type="range" min="${c.min}" max="${c.max}" value="${v[c.k]}">`:c.t=='color'?`<input id="${id}" type="color" value="${v[c.k]}">`:`<select id="${id}">${c.o.map(o=>`<option${o==v[c.k]?' selected':''}>${o}</option>`).join('')}</select>`;
+  return `<label for="${id}"><span>${c.l}<output>${c.t=='select'?'':v[c.k]+(c.u||'')}</output></span>${inp}</label>`}).join('');
+ t[4].forEach(c=>{const el=$('c-'+c.k);el.oninput=()=>{v[c.k]=c.t=='range'?+el.value:el.value;if(c.t!='select')el.parentNode.querySelector('output').textContent=v[c.k]+(c.u||'');update()}});
+ $('tiles').innerHTML='';
+ t[6].forEach(p=>{const {label,...set}=p,b=document.createElement('button');b.type='button';b.className='tile';
+  const sw=document.createElement('i'),d=t[5]({...v,...set});paint(sw,d);
+  if(d['-webkit-background-clip']=='text'){sw.textContent='Aa';sw.style.font='700 60px/1.4 sans-serif';sw.style.padding='0 10px'}
+  const c=document.createElement('code');c.textContent=label||Object.values(set)[0]+(t[4].find(x=>x.k==Object.keys(set)[0]).u||'');
+  b.append(sw,c);b.onclick=()=>{Object.assign(v,set);show(i)};$('tiles').append(b)});
+ update();
+}
+[...new Set(T.map(t=>t[0]))].forEach(g=>{const row=document.createElement('div');row.className='group';row.innerHTML=`<b>${g}</b>`;
+ T.forEach((t,i)=>{if(t[0]!=g)return;const b=document.createElement('button');b.type='button';b.textContent=t[1];b.dataset.i=i;b.onclick=()=>show(i);row.append(b)});$('nav').append(row)});
+$('controls').onsubmit=e=>e.preventDefault();
+$('copy').onclick=()=>{const done=()=>{$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy CSS',1500)};
+ const sel=()=>{getSelection().selectAllChildren($('code'));$('copy').textContent='Selected, press copy'};
+ navigator.clipboard?navigator.clipboard.writeText($('code').textContent).then(done,sel):sel()};
+show(cur);
+</script>
+
+</body></html>
