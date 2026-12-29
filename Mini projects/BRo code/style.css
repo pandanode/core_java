@@ -1,0 +1,17 @@
+body{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+header{
+    background-color:hsl(0,8%,89%);
+    text-align: center;
+    padding: 25px;
+}
+
+.navbar{
+    background-color: black;
+    height: 50px;
+
+}    
