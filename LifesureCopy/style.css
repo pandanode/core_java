@@ -1,3 +1,77 @@
 *{
-    font-family: "Open Sans", sans-serif;
+    font-family: "Open Sans", sans-serif , pomfortaa;
+
+}
+
+.topbar{
+    font-size: 14px;
+    color:#787878;
+    background-color: #f2f5f9;
+}
+
+.topbar a{
+    font-size: 14px;
+    text-decoration: none;
+}
+.navbar{
+    min-height: 92px;
+    background-color: #ffffff;
+}
+
+.body-one{
+    width:100%;
+    min-height: 500px;
+}
+.body-two{
+    background-color: #f2f5f9;
+    width:100%;
+    min-height: 500px;
+
+}
+
+.body-three{
+    background-color: #ffffff;
+    width:100%;
+    min-height: 500px;
+}  
+
+.body-four{
+    background-color: #f2f5f9;
+    width:100%;
+    min-height: 500px;
+}
+
+.body-five{
+    background-color: #f2f5f9;
+    width:100%;
+    min-height: 500px;
+}
+
+.footer{
+    color: #787878;
+    background-color: #16243D;
+    width:100%;
+    min-height: 500px;
+}
+.nav-links{
+    background-color: #f2f5f9;
+    border-radius: 0.4rem;
+    font-size: 16px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    padding: 1px;
+    line-height: 1.5;
+}
+h1{
+    font-size: 25px;
+}
+
+a .nav-item .nav-link{
+    padding: 15px;
+}
+
+.circle{
+    border-radius: 2rem;
 }

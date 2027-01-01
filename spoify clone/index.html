@@ -16,9 +16,168 @@
 </head>
     <body>
         <div class = main>
-            <div class="sidebar">sidebar</div>
-            <div class="main-content">sidebar</div>
-            <div class="music-player">sidebar</div>
+
+            <!-- upper side bar -->
+            <div class="sidebar">
+                <div class = "nav">
+                    <div class = "nav-option" style ="opacity: 1;">
+                    <i class = "fa-solid fa-house"></i>
+                    <a href = "#">Home</a>
+                    </div>
+                
+                    <div class = "nav-option search">
+                    <i class = "fa-solid fa-magnifying-glass"></i>
+                    <a href = "#">Search</a>
+                    </div>
+                </div>
+            <!-- lower side bar -->
+                <div class = "library">
+                    <div class = "options">
+                        <div class = "lib-option">
+                        <img src="./images/library_icon.png">
+                        <a href = "#">Your Library</a>
+                        </div>
+                        <div class = "icon">
+                            <i class = "fa-solid fa-plus"></i>
+                            <i class = "fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class = "lib-box">
+                        <div class = "box">
+                            <p class = "para-p1">Create your first playlist</p>
+                            <p class = "para-p2">It's easy, IT'will help you</p>
+                            <button class= "badge">Create playlist</button>
+                        </div>
+                        <div class = "box">
+                            <p class = "para-p1">Let's find some products to follow</p>
+                            <p class = "para-p2">we'll keep you updated on new episodes</p>
+                            <button class= "badge">Browse podcasts</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="main-content">
+                <div class = "nav-sticky">
+                    <div class = "forward-backward-icons">
+                        <img src="./images/backward_icon.png">
+                        <img src="./images/forward_icon.png" class = "hide">
+                    </div>
+                    <div class = "sticky-option">
+                        <button class = "badge nav-item hide">Explore Premium</button>
+                        <button class = "badge nav-item dark-badge"><i class="fa-regular fa-circle-down" style="margin-right: 5px;"></i>Install App </button>
+                        <i class="fa-regular fa-user nav-item "></i>
+                    </div>
+                    
+
+                </div>
+
+
+                <h2>Recently Played</h2>
+                    <div class = "cards-container">
+                        <div class = "card">
+                        <img src ="images/card1img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global Tracks</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+                    </div>
+
+
+                    <h2>Trending now near you</h2>
+                    <div class = "cards-container">
+                        <div class = "card">
+                        <img src ="images/card2img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global Tracks</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+
+                        <div class = "card">
+                        <img src ="images/card3img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global Tracks</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+
+                        <div class = "card">
+                        <img src ="images/card4img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global Tracks</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+
+                        <div class = "card">
+                        <img src ="images/card3img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global Tracks</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+
+                        <div class = "card">
+                        <img src ="images/card4img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global Tracks</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+
+                    </div>
+
+                    <h2>Featred Charts</h2>
+                    <div class = "cards-container">
+                        <div class = "card">
+                        <img src ="images/card5img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+
+                        <div class = "card">
+                        <img src ="images/card6img.jpeg">
+                        <p class="card-title pg-1">Top 50 - India</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+
+                        <div class = "card">
+                        <img src ="images/card1img.jpeg">
+                        <p class="card-title pg-1">Top 50 - Global</p>
+                        <p class ="card-info pg-2">Your daily updates of most played musics</p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="footer">
+                        <div class="line"></div>
+                    </div>
+           </div>
+            
+            <div class="music-player">
+                <div class = "ablum">
+                    <div class ="song-image">
+                        <img src = "images/Goo_Goo_Dolls_2013_1.jpg">
+                    </div>
+                    <div class = "icon-text">
+                        <p class = "song-name">Goo goo dolls</p>
+                        <p class = "song-info">John Rzeznik & Robby Takac</p>
+                    </div>
+                    <div class ="combined-icons">
+                        <i class="fa-regular fa-heart hrt"></i>
+                        <i class="fa-regular fa-window-restore wind"></i>
+                    </div>
+                </div>
+
+                <div class = "player">
+                    <div class = "player-controls">
+                        <i class="fa-solid fa-shuffle player-control-icon"></i>
+                        <i class="fa-solid fa-backward-step player-control-icon"></i>
+                        <i class="fa-solid fa-circle-play player-control-icon" style="opacity: 1; font-size: 2rem;"></i>
+                        <i class="fa-solid fa-forward-step player-control-icon"></i>
+                        <i class="fa-solid fa-repeat player-control-icon"></i>
+                    </div>
+
+                    <div class="playback-bar">
+                        <span class="curr-time">0.00</span>
+                        <input type="range" min = "0" max="100" class="progress-bar">
+                        <span class="total-range">0.00</span>
+                    </div>
+
+                </div>
+
+
+            </div>
         </div>
     </body>
 </html>
